@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ece5d6" />
+    <title>All workshops — Audacity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/audacity.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="index.html" aria-label="Audacity home">
+          <div class="brand-mark">ع</div>
+
+          <div>
+            <div class="brand-name">audacity.</div>
+            <div class="brand-sub">the creative workshop</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="workshops.html">Workshops</a>
+          <a href="index.html#about">Our space</a>
+          <a href="index.html#faq">FAQs</a>
+        </div>
+
+        <a href="#results" class="btn desktop-cta"> Book a workshop </a>
+
+        <button class="mobile-btn" id="mobileToggle" aria-label="Open menu">
+          ☰
+        </button>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="workshops.html">Workshops</a>
+        <a href="index.html#about">Our space</a>
+        <a href="index.html#faq">FAQs</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <a class="back-link" href="index.html">← Back to home</a>
+          <span class="eyebrow">The full menu</span>
+          <h1>All workshops</h1>
+          <p>
+            No experience needed. Just choose what sparks your curiosity. Each
+            price is per person.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="results" style="padding-top: 56px">
+        <div class="container">
+          <div class="results-bar">
+            <input
+              class="search-box"
+              id="search"
+              type="search"
+              placeholder="Search workshops"
+              aria-label="Search workshops"
+            />
+            <p class="result-count" id="resultCount"></p>
+          </div>
+          <div class="cards" id="workshopGrid"></div>
+          <div class="perks">
+            <span class="perk">✓ All creative materials</span
+            ><span class="perk">✓ Glass of wine or juice</span
+            ><span class="perk">✓ Crackers & water</span
+            ><span class="perk">✓ A piece of art to take home</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand">
+              <div
+                class="brand-mark"
+                style="background: #f7dfac; color: #304b3a"
+              >
+                ع
+              </div>
+              <div>
+                <div class="brand-name">audacity.</div>
+                <div class="brand-sub">the creative workshop</div>
+              </div>
+            </div>
+            <p>
+              A creative little escape, made for curious minds and happy hands.
+            </p>
+            <a
+              href="https://www.instagram.com/audacitytheworkshop/"
+              target="_blank"
+              rel="noopener"
+              >@audacitytheworkshop ↗</a
+            >
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <div class="footer-links">
+              <a href="index.html#workshops">Workshops</a
+              ><a href="index.html#couples">Dates for two</a
+              ><a href="index.html#events">Special events</a
+              ><a href="index.html#about">Our space</a>
+            </div>
+          </div>
+          <div>
+            <h4>Get in touch</h4>
+            <div class="footer-links">
+              <a
+                href="https://www.instagram.com/audacitytheworkshop/"
+                target="_blank"
+                rel="noopener"
+                >Instagram ↗</a
+              ><a href="index.html#faq">Frequently asked questions</a
+              ><span style="color: #d0ddd1; font-size: 12px"
+                >Location and contact number to be confirmed</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Audacity the Creative Workshop</span
+          ><span>Booking experience powered by <strong>Tanzeem</strong> ✳</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Booking form"
+      >
+        <div class="modal-header">
+          <div>
+            <div class="eyebrow" id="modalEyebrow">Let's make something</div>
+            <h2 id="modalTitle">Book a workshop</h2>
+          </div>
+          <button class="close" onclick="closeBooking()" aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+    </div>
+
+    <script src="js/audacity.js"></script>
+  </body>
+</html>

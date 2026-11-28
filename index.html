@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#536c57" />
+    <title>Audacity — The Creative Workshop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/audacity.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#home" aria-label="Audacity home">
+          <div class="brand-mark">ع</div>
+
+          <div>
+            <div class="brand-name">audacity.</div>
+            <div class="brand-sub">the creative workshop</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#workshops">Workshops</a>
+          <a href="#about">Our space</a>
+          <a href="#faq">FAQs</a>
+        </div>
+
+        <a href="#workshops" class="btn desktop-cta"> Book a workshop </a>
+
+        <button class="mobile-btn" id="mobileToggle" aria-label="Open menu">
+          ☰
+        </button>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#workshops">Workshops</a>
+        <a href="#about">Our space</a>
+        <a href="#faq">FAQs</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">Audacity Creative Workshop</div>
+
+            <h1>
+              Make something
+              <br />
+              with <span class="accent">your hands.</span>
+            </h1>
+
+            <p class="intro">
+              Creative workshops, good company, and a relaxed space to try
+              something new.
+            </p>
+
+            <div class="hero-buttons">
+              <a class="btn" href="#workshops">Explore workshops</a>
+              <a class="text-cta" href="#couples">Plan a date for two</a>
+            </div>
+
+            <p class="hero-note">
+              <span>Beginner friendly</span>
+              <span>Materials included</span>
+              <span>Come solo or together</span>
+            </p>
+          </div>
+
+          <div class="hero-visual">
+            <div
+              class="hero-photo"
+              role="img"
+              aria-label="Creative art workspace"
+            ></div>
+            <p class="hero-caption" aria-hidden="true">Fig. 01 — The studio</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="workshops">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <span class="eyebrow">The creative menu</span>
+              <h2>Pick your happy place.</h2>
+            </div>
+            <p>
+              No experience needed. Just choose what sparks your curiosity and
+              enjoy the process. Each price is per person.
+            </p>
+          </div>
+          <div class="tabs" id="filters" style="display: none">
+            <button class="tab active" data-filter="all">All workshops</button
+            ><button class="tab" data-filter="paint">Painting</button
+            ><button class="tab" data-filter="clay">Clay & pottery</button
+            ><button class="tab" data-filter="craft">Craft & textile</button
+            ><button class="tab" data-filter="mosaic">Mosaic</button>
+          </div>
+          <div class="cards" id="workshopGrid"></div>
+
+          <a class="btn outline show-more" id="showAll" href="workshops.html">
+            See all workshops →
+          </a>
+          <div class="perks">
+            <span class="perk">✓ All creative materials</span
+            ><span class="perk">✓ Glass of wine or juice</span
+            ><span class="perk">✓ Crackers & water</span
+            ><span class="perk">✓ A piece of art to take home</span>
+          </div>
+        </div>
+      </section>
+      <section class="section couples" id="couples">
+        <div class="container couple-layout">
+          <div class="couple-visual">
+            <div class="couple-note">A date for two ♡</div>
+          </div>
+          <div>
+            <span class="eyebrow">Date experiences</span>
+            <h2>Some dates deserve a little more color.</h2>
+            <p class="muted">
+              Pick a workshop and come as a pair. We book two places for you
+              automatically, so you can simply show up, make art and make
+              memories together.
+            </p>
+            <div class="couple-facts">
+              <span>♡ Booked for two</span><span>✳ Materials included</span
+              ><span>🥂 Wine, crackers & water</span>
+            </div>
+            <div class="eyebrow" style="margin-bottom: 12px">
+              Choose your creative date
+            </div>
+            <div class="couple-list" id="coupleList"></div>
+            <button class="couple-more" id="coupleMore" type="button" hidden></button>
+            <p class="couple-foot">
+              Prices listed are the total for two people, not per person.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section events" id="events">
+        <div class="container events-inner">
+          <span class="eyebrow">Not your everyday workshop</span>
+          <h2>Little events. Big memories.</h2>
+          <p>
+            Pop-ups, special gatherings, and collaborations happen on announced
+            dates. Follow along to hear first and claim your place before it
+            fills up.
+          </p>
+          <a
+            class="btn outline"
+            href="https://www.instagram.com/audacitytheworkshop/"
+            target="_blank"
+            rel="noopener"
+            >See announcements on Instagram ↗</a
+          >
+        </div>
+      </section>
+      <section class="section how">
+        <div class="container">
+          <div style="text-align: center">
+            <span class="eyebrow">It's easy to get creative</span>
+            <h2>How it works</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">01</span>
+              <h3>Find your thing</h3>
+              <p>
+                Explore our creative workshops, book a date for two,
+                or discover a special event.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <h3>Save your spot</h3>
+              <p>
+                Pick an available session, enter your details, and send your
+                booking request in a few taps.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <h3>Come create</h3>
+              <p>
+                Show up ready to have fun. We provide the supplies and
+                refreshments. You bring your imagination.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section about" id="about">
+        <div class="container about-layout">
+          <div class="about-pics">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=700&q=80"
+              alt="Colorful artistic space"
+            /><img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=700&q=80"
+              alt="Paints and artistic materials"
+            />
+          </div>
+          <div class="about-copy">
+            <span class="eyebrow">Welcome to our home</span>
+            <h2>Art is better when we make it together.</h2>
+            <p>
+              Audacity is more than a workshop. It's your creative escape — a
+              warm, welcoming place to slow down, try new things, meet people,
+              and surprise yourself.
+            </p>
+            <p>
+              Whether you're picking up a paintbrush for the first time or
+              planning a special moment with someone you love, there's a seat
+              for you here.
+            </p>
+            <a
+              class="btn outline"
+              href="https://www.instagram.com/audacitytheworkshop/"
+              target="_blank"
+              rel="noopener"
+              >Meet us on Instagram ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="section faq" id="faq">
+        <div class="container">
+          <div style="text-align: center">
+            <span class="eyebrow">Good to know</span>
+            <h2>A few little questions</h2>
+          </div>
+          <div class="faqs">
+            <details>
+              <summary>Do I need any experience?</summary>
+              <p>
+                Not at all! The experiences are designed to be welcoming even if
+                you're trying this craft for the first time.
+              </p>
+            </details>
+            <details>
+              <summary>What does the workshop price include?</summary>
+              <p>
+                All materials, one glass of wine or juice, crackers, and water
+                are included for each person.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How do couple bookings work?
+              </summary>
+              <p>
+                Choose a workshop in the couples section and we automatically
+                book two places for you. The price shown is the total for both
+                of you, including materials and refreshments.
+              </p>
+            </details>
+            <details>
+              <summary>How are special events different?</summary>
+              <p>
+                Special events and collaborations have a specific announced
+                date, time, capacity, and event-specific details. You reserve a
+                place for that particular event.
+              </p>
+            </details>
+            <details>
+              <summary>Can I change or cancel my booking?</summary>
+              <p>
+                Please contact Audacity directly about changes or cancellations.
+                The official cancellation rules should be confirmed by the
+                business before this website goes live.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="cta">
+        <span class="eyebrow">Your next favorite memory starts here</span>
+        <h2>Less scrolling. More creating.</h2>
+        <a class="btn sun" href="#workshops">Let's make something ↗</a>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand">
+              <div
+                class="brand-mark"
+                style="background: #f7dfac; color: #304b3a"
+              >
+                ع
+              </div>
+              <div>
+                <div class="brand-name">audacity.</div>
+                <div class="brand-sub">the creative workshop</div>
+              </div>
+            </div>
+            <p>
+              A creative little escape, made for curious minds and happy hands.
+            </p>
+            <a
+              href="https://www.instagram.com/audacitytheworkshop/"
+              target="_blank"
+              rel="noopener"
+              >@audacitytheworkshop ↗</a
+            >
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <div class="footer-links">
+              <a href="#workshops">Workshops</a
+              ><a href="#couples">Dates for two</a
+              ><a href="#events">Special events</a
+              ><a href="#about">Our space</a>
+            </div>
+          </div>
+          <div>
+            <h4>Get in touch</h4>
+            <div class="footer-links">
+              <a
+                href="https://www.instagram.com/audacitytheworkshop/"
+                target="_blank"
+                rel="noopener"
+                >Instagram ↗</a
+              ><a href="#faq">Frequently asked questions</a
+              ><span style="color: #d0ddd1; font-size: 12px"
+                >Location and contact number to be confirmed</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Audacity the Creative Workshop</span
+          ><span>Booking experience powered by <strong>Tanzeem</strong> ✳</span>
+        </div>
+      </div>
+    </footer>
+    <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Booking form"
+      >
+        <div class="modal-header">
+          <div>
+            <div class="eyebrow" id="modalEyebrow">Let's make something</div>
+            <h2 id="modalTitle">Book a workshop</h2>
+          </div>
+          <button class="close" onclick="closeBooking()" aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+    </div>
+    <script src="js/audacity.js"></script>
+  </body>
+</html>
