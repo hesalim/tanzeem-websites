@@ -193,12 +193,18 @@ function openBooking(type, id = null) {
     phone: "",
     email: "",
     notes: "",
+    questions: [],
+    questionVersion: undefined,
+    answers: {},
+    questionsReady: false,
+    submitting: false,
   };
   document.getElementById("modalBackdrop").classList.add("open");
   document.body.style.overflow = "hidden";
   renderBooking();
 }
 function closeBooking() {
+  if (booking?.submitting) return;
   document.getElementById("modalBackdrop").classList.remove("open");
   document.body.style.overflow = "";
   booking = null;
@@ -220,6 +226,9 @@ async function loadRealSlots() {
     return;
   }
 
+  const active = booking;
+  const date = active.date;
+  active.questionsReady = false;
   try {
     const staffResponse = await fetch(
       `${API}?serviceId=${booking.workshop}`,
@@ -230,6 +239,11 @@ async function loadRealSlots() {
     }
 
     const businessData = await staffResponse.json();
+    if (booking !== active || active.date !== date) return;
+    if (active.questionVersion !== businessData.bookingQuestionsVersion) active.answers = {};
+    active.questions = businessData.bookingQuestions ?? [];
+    active.questionVersion = businessData.bookingQuestionsVersion;
+    active.questionsReady = true;
 
     if (!businessData.staff || businessData.staff.length === 0) {
       booking.slots = [];
@@ -250,13 +264,15 @@ async function loadRealSlots() {
     }
 
     const slotsData = await slotsResponse.json();
+    if (booking !== active || active.date !== date) return;
 
     booking.slots = slotsData.slots ?? [];
 
     renderBooking();
   } catch (error) {
     console.error("LOAD SLOTS ERROR:", error);
-
+    if (booking !== active || active.date !== date) return;
+    active.questionsReady = false;
     booking.slots = [];
     renderBooking();
   }
@@ -264,6 +280,63 @@ async function loadRealSlots() {
 function selectedWorkshop() {
   return workshops.find((w) => w.id === booking.workshop);
 }
+function bookingQuestionsHTML(b) {
+  if (!b.questions.length) return "";
+  return '<h3>Preferences for your visit</h3>' + b.questions.map((q) => {
+    const id = 'booking-q-' + q.id;
+    const label = esc(q.label) + (q.required ? ' *' : ' (optional)');
+    const value = b.answers[q.id];
+    let control = '';
+    if (q.type === 'SHORT_TEXT') {
+      control = '<input id="' + esc(id) + '" maxlength="250" value="' + esc(value ?? '') + '">';
+    } else if (q.type === 'LONG_TEXT') {
+      control = '<textarea id="' + esc(id) + '" maxlength="2000" rows="3">' + esc(value ?? '') + '</textarea>';
+    } else if (q.type === 'MULTI_CHOICE') {
+      return '<fieldset class="field" style="border:0;padding:0;min-width:0"><legend>' + label + '</legend>' +
+        q.options.map((option) => '<label style="display:flex;align-items:center;gap:10px;padding:7px 0"><input style="width:auto" type="checkbox" name="' +
+          esc(id) + '" value="' + esc(option) + '"' +
+          (Array.isArray(value) && value.includes(option) ? ' checked' : '') + '>' + esc(option) + '</label>').join('') + '</fieldset>';
+    } else {
+      const choices = q.type === 'YES_NO' ? ['yes','no'] : q.options;
+      const selected = typeof value === 'boolean' ? (value ? 'yes' : 'no') : value;
+      control = '<select id="' + esc(id) + '"><option value="">Select an answer</option>' +
+        choices.map(option => '<option value="' + esc(option) + '"' + (selected === option ? ' selected' : '') + '>' +
+          esc(q.type === 'YES_NO' ? (option === 'yes' ? 'Yes' : 'No') : option) + '</option>').join('') + '</select>';
+    }
+    return '<div class="field"><label for="' + esc(id) + '">' + label + '</label>' + control + '</div>';
+  }).join('');
+}
+
+function collectBookingAnswers(b) {
+  for (const q of b.questions) {
+    const id = 'booking-q-' + q.id;
+    if (q.type === 'MULTI_CHOICE') {
+      b.answers[q.id] = Array.from(document.getElementsByName(id)).filter(el => el.checked).map(el => el.value);
+    } else {
+      const raw = safeVal(id);
+      b.answers[q.id] = q.type === 'YES_NO' ? (raw === '' ? '' : raw === 'yes') : raw;
+    }
+  }
+}
+
+async function reloadBookingQuestions(b) {
+  b.questionsReady = false;
+  try {
+    const response = await fetch(`${API}?serviceId=${b.workshop}`, {cache:'no-store'});
+    if (!response.ok) throw new Error('Could not reload questions');
+    const data = await response.json();
+    if (booking !== b) return;
+    b.questions = data.bookingQuestions ?? [];
+    b.questionVersion = data.bookingQuestionsVersion;
+    b.answers = {};
+    b.questionsReady = true;
+    renderBooking();
+    alert('Booking questions have changed. Please review the updated form and submit again.');
+  } catch {
+    alert('Could not reload booking questions. Go back and choose the date again.');
+  }
+}
+
 function renderBooking() {
   const b = booking;
   document.getElementById("modalTitle").textContent =
@@ -502,8 +575,9 @@ function renderBooking() {
       `<p class="helper">
   Almost there! Enter your details to confirm your workshop reservation.
 </p><div class="form-grid"><div class="field"><label for="customerName">Full name *</label><input id="customerName" autocomplete="name" value="${esc(b.name)}" placeholder="Your name"></div><div class="field"><label for="customerPhone">WhatsApp / phone *</label><input id="customerPhone" type="tel" autocomplete="tel" value="${esc(b.phone)}" placeholder="+961 ..."></div></div><div class="field"><label for="customerEmail">Email (optional)</label><input id="customerEmail" type="email" autocomplete="email" value="${esc(b.email)}" placeholder="you@example.com"></div><div class="field"><label for="customerNotes">Anything we should know? (optional)</label><textarea id="customerNotes" placeholder="A special occasion, a request...">${esc(b.notes)}</textarea></div>` +
+      bookingQuestionsHTML(b) +
       summaryHTML() +
-      `<div class="modal-actions"><button class="btn outline" onclick="saveDetails();booking.step=2;renderBooking()">← Back</button><button class="btn" onclick="nextStep()">Confirm booking →</button></div>`;
+      `<div class="modal-actions"><button class="btn outline" onclick="saveDetails();booking.step=2;renderBooking()">← Back</button><button id="confirmBookingButton" class="btn" onclick="nextStep()" ${b.questionsReady && !b.submitting ? "" : "disabled"}>Confirm booking →</button></div>`;
     return;
   }
 }
@@ -540,6 +614,7 @@ function saveDetails() {
   booking.phone = safeVal("customerPhone").trim();
   booking.email = safeVal("customerEmail").trim();
   booking.notes = safeVal("customerNotes").trim();
+  collectBookingAnswers(booking);
 }
 
 async function submitRealBooking() {
@@ -572,6 +647,8 @@ async function submitRealBooking() {
           serviceId: Number(booking.workshop),
           startAt: booking.startAt,
           participantCount: booking.quantity,
+          bookingQuestionsVersion: booking.questionVersion,
+          bookingAnswers: booking.answers,
         }),
       },
     );
@@ -579,6 +656,10 @@ async function submitRealBooking() {
     const data = await response.json();
 
     if (!response.ok) {
+      if (data.code === "BOOKING_FORM_CHANGED") {
+        await reloadBookingQuestions(booking);
+        return false;
+      }
       throw new Error(data.message || "Booking failed");
     }
 
@@ -595,10 +676,11 @@ async function submitRealBooking() {
 }
 
 async function nextStep() {
+  if (!booking || booking.submitting) return;
   if (booking.step === 1) {
     booking.step = 2;
   } else if (booking.step === 2) {
-    if (!booking.date || !booking.time) {
+    if (!booking.date || !booking.time || !booking.questionsReady) {
       alert("Choose a date and time to continue.");
       return;
     }
@@ -611,11 +693,31 @@ async function nextStep() {
       return;
     }
 
-    const success = await submitRealBooking();
-
-    if (!success) {
+    if (!booking.questionsReady) {
+      alert('Please reload the booking questions by choosing a date again.');
       return;
     }
+    for (const q of booking.questions) {
+      const answer = booking.answers[q.id];
+      if (q.required && (answer == null || answer === '' ||
+          (typeof answer === 'string' && !answer.trim()) ||
+          (Array.isArray(answer) && !answer.length))) {
+        alert('Please answer: ' + q.label);
+        return;
+      }
+    }
+    booking.submitting = true;
+    document.querySelectorAll('#modalContent .modal-actions button').forEach(button => button.disabled = true);
+    let success = false;
+    try {
+      success = await submitRealBooking();
+    } finally {
+      booking.submitting = false;
+      document.querySelectorAll('#modalContent .modal-actions button').forEach(button => button.disabled = false);
+      const confirm = document.getElementById('confirmBookingButton');
+      if (confirm) confirm.disabled = !booking.questionsReady;
+    }
+    if (!success) return;
 
     booking.step = 4;
   }
@@ -670,3 +772,4 @@ if (siteHeader) {
 }
 
 loadWorkshopsFromTanzeem();
+
